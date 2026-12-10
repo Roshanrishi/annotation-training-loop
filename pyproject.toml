@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "labelloop"
+version = "0.1.0"
+description = "Closed annotation-to-training loop for LiDAR object detection with active learning"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "torch>=2.1",
+    "pillow>=10",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+mlflow = ["mlflow-skinny>=2.10"]
+dvc = ["dvc>=3.0"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+labelloop = "labelloop.loop:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

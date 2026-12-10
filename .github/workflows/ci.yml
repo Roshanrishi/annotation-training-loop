@@ -1,0 +1,22 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e ".[dev,mlflow]"
+      - run: pytest -q
+      - name: Smoke-run the loop
+        env:
+          MLFLOW_TRACKING_URI: file:./mlruns
+          MLFLOW_ALLOW_FILE_STORE: "true"
+        run: labelloop simulate --pool 60 --test 20 --init 20 --budget 10 --iterations 2 --epochs 1 --out /tmp/ll
