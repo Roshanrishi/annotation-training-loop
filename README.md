@@ -37,18 +37,22 @@ Setup: a 2,000-frame pool, a 300-frame held-out test set, a 100-frame random
 cold start, then 100 frames per round with 12 epochs on CPU. The simulated
 annotator adds 0.1 m jitter and corrupts about 4% of frames.
 
-Random-sampling baseline:
-
-| Labelled frames | AP | Precision | Recall | Frames rejected by QA |
+| Round | Random: labelled frames | Random: AP | Uncertainty: labelled frames | Uncertainty: AP |
 |---|---|---|---|---|
-| 97 | 0.800 | 0.935 | 0.808 | 3 |
-| 190 | 0.957 | 0.947 | 0.961 | 7 |
-| 288 | 0.974 | 0.959 | 0.976 | 2 |
-| 382 | 0.979 | 0.968 | 0.980 | 6 |
-| 478 | 0.983 | 0.979 | 0.983 | 4 |
+| 0 (shared cold start) | 97 | 0.800 | 97 | 0.800 |
+| 1 | 190 | 0.957 | 190 | 0.960 |
+| 2 | 288 | 0.974 | 288 | 0.974 |
+| 3 | 382 | 0.979 | 383 | 0.984 |
+| 4 | 478 | 0.983 | 480 | **0.990** |
 
-The label QA gate kept 22 corrupted frames across the 5 rounds out of
-training.
+Uncertainty sampling reached random sampling's final AP (0.983) with about
+**373 labelled frames instead of 478, 22% fewer labels**. That figure is
+interpolated between rounds. This is a single seed on synthetic data, so
+treat it as indicative. Re-run `labelloop compare` with other seeds before
+relying on the exact number.
+
+The label QA gate rejected 22 corrupted frames (random run) and 20
+(uncertainty run) before they reached training.
 
 ## Run it
 
